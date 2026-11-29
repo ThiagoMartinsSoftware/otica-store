@@ -14,3 +14,7 @@ const pool = new Pool({
 });
 
 export default pool;
+
+
+
+//é a chave de acesso. Ele diz ao seu sistema Node.js: "Guarde essas credenciais, abra o canal de comunicação com o PostgreSQL e prepare um grupo de conexões prontas para serem usadas quando os usuários começarem a acessar o site".
