@@ -13,8 +13,7 @@ const pool = new Pool({
     database: process.env.DB_DATABASE
 });
 
-export default pool;
+export default pool; // serve para exportar a conexão com o banco de dados para ser utilizada em outros arquivos do projeto.
 
 
 
-//é a chave de acesso. Ele diz ao seu sistema Node.js: "Guarde essas credenciais, abra o canal de comunicação com o PostgreSQL e prepare um grupo de conexões prontas para serem usadas quando os usuários começarem a acessar o site".
