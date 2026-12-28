@@ -1,16 +1,24 @@
-import express from "express"; // importa algo de outro arquivo ou biblioteca.
-import oculosRoutes from "./routes/oculos.routes.js";  //importa as rotas dos oculos.
 
-const app = express(); //criando a aplicação express.
-app.use(express.json()); //essa linha permite que o Express interprete os dados enviados no formato JSON no corpo das requisições.
+import express from "express";
+import cors from "cors";
 
-app.use("/oculos", oculosRoutes); 
-//variavel de importação "oculosRoutes".
-// essa linha conecta as rotas que importamos no nosso servidor.
-//app.use() → registra um middleware ou conjunto de rotas.
-//"/oculos" → define o prefixo dos caminhos.
-//oculosRoutes → representa o conjunto de rotas importado.
+import oculosRoutes from "./routes/oculos.routes.js";
 
-app.listen(3000, () => {
-    console.log("Servidor rodando na porta 3000");
+const app = express();
+
+const PORT = process.env.PORT || 3000;
+
+// Middlewares
+app.use(cors({
+    origin: "http://localhost:5173"
+}));
+
+app.use(express.json());
+
+// Rotas
+app.use("/oculos", oculosRoutes);
+
+// Inicialização do servidor
+app.listen(PORT, () => {
+    console.log(`servidor rodando na porta ${PORT}`);
 });
